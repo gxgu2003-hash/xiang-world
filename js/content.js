@@ -228,6 +228,8 @@ export function isOwner() { return C ? C.isOwner() : readKey(KEYS.owner, false) 
 export function canBeOwner() { return C ? C.loggedInAsOwner() : true; }
 export function setOwner(on) { if (C) return C.setOwner(on); writeKey(KEYS.owner, !!on); }
 export async function signIn(email) { if (!C) throw new Error('no cloud'); return C.signIn(email); }
+export async function signInPassword(email, pw) { if (!C) throw new Error('no cloud'); return C.signInPassword(email, pw); }
+export async function setPassword(pw) { if (!C) throw new Error('no cloud'); return C.setPassword(pw); }
 export async function signOut() { if (C) return C.signOut(); setOwner(false); }
 
 /* ------------------------------------------------------------------ visitor notes */

@@ -30,8 +30,8 @@ async function route() {
   if (isCloud() && !canBeOwner()) {
     root.replaceChildren(h('div', { class: 'ad-narrow pg-card' },
       h('h2', {}, '发布台需要先登录'),
-      h('p', { class: 'muted' }, '只有主人能用这一页。点下面的按钮，会发一个登录链接到你的邮箱。'),
-      h('button', { type: 'button', class: 'pn-btn pn-btn--main', onclick: async () => (await import('./login.js')).showLogin() }, '发送登录链接')));
+      h('p', { class: 'muted' }, '只有主人能用这一页。登录一次之后，这台手机（或这个主屏幕图标）会一直记住你。'),
+      h('button', { type: 'button', class: 'pn-btn pn-btn--main', onclick: async () => (await import('./login.js')).showLogin() }, '登录')));
     return;
   }
   const tab = (location.hash.slice(1) || 'posts').split('/')[0];
@@ -50,6 +50,7 @@ route();
 // cloud: a small "log out" link in the top bar
 ready.then(() => {
   if (!isCloud() || !canBeOwner()) return;
+  const pw = h('a', { href: '#', onclick: async (e) => { e.preventDefault(); (await import('./login.js')).showSetPassword(); } }, '设置密码');
   const out = h('a', { href: '#', onclick: async (e) => { e.preventDefault(); await signOut(); location.reload(); } }, '退出登录');
-  document.getElementById('tabs').append(out);
+  document.getElementById('tabs').append(pw, out);
 });

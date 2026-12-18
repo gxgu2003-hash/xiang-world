@@ -1,0 +1,17 @@
+{
+  "name": "Xiang's World 发布台",
+  "short_name": "发布台",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F1EE",
+  "theme_color": "#F2F1EE",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

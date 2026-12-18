@@ -27,6 +27,16 @@ export async function signIn(email) {
   const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } });
   fail(error);
 }
+// Email + password: works anywhere, including the home-screen app (an email link would open another browser).
+export async function signInPassword(email, password) {
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  fail(error);
+}
+// Set or change the password (must already be logged in, e.g. via the email link).
+export async function setPassword(password) {
+  const { error } = await sb.auth.updateUser({ password });
+  fail(error);
+}
 export async function signOut() { await sb.auth.signOut(); changed('xw-owner'); }
 
 /* ---------- posts / ideas / site (stored as JSON documents) ---------- */

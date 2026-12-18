@@ -93,10 +93,4 @@ body.placing #scene { cursor: crosshair; }
   .progress-bar { display: none; }
 }
 
-/* owner login dialog (js/login.js) */
-.lg { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(30, 24, 20, .4); backdrop-filter: blur(3px); }
-.lg-card { position: relative; width: min(380px, 90vw); background: var(--card); border-radius: 18px; padding: 24px 22px 18px; box-shadow: var(--shadow); }
-.lg-card h3 { margin: 0 0 8px; font: 700 20px var(--font-pixel); }
-.lg-msg { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0; }
-.lg-x { position: absolute; right: 12px; top: 8px; border: 0; background: none; font-size: 24px; color: var(--muted); cursor: pointer; }
 .hud-nav .mode[hidden] { display: none; }
