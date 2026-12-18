@@ -1,0 +1,27 @@
+/* Design tokens: the only place colors, fonts and shared sizes are defined.
+   Every page links this file first. Change a value here and the whole site follows. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+:root {
+  /* colors (carried over from the old site) */
+  --bg: #F2F1EE;          /* page background, warm off-white */
+  --sky: #E9E4DA;         /* base color for the page background gradient */
+  --ink: #2A2828;         /* main text */
+  --muted: #7A746C;       /* secondary text */
+  --line: #DDD7CC;        /* hairlines and borders */
+  --accent: #F19E4A;      /* orange */
+  --accent-ink: #FFFFFF;  /* text on top of the accent color */
+  --card: #FFFDF8;        /* panels and cards */
+  --paper: #FBF6EA;       /* paper-like surfaces: notes, calendar, scroll */
+  --danger: #C8553D;
+  --ok: #5F9C4A;
+
+  /* shape */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 6px 20px rgba(42, 40, 40, 0.10), 0 1px 3px rgba(42, 40, 40, 0.08);
+
+  /* type */
+  --font-pixel: 'Pixelify Sans', 'Noto Sans SC', system-ui, sans-serif;
+  --font-body: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+}

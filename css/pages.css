@@ -1,0 +1,33 @@
+/* Base for the standalone pages owned by B: card.html, list.html, admin.html.
+   Link order on those pages: tokens.css → article.css → panels.css → pages.css → the page's own css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); font: 15px/1.6 var(--font-body);
+  background: radial-gradient(1200px 600px at 50% -10%, var(--card), transparent 70%), var(--bg);
+}
+a { color: inherit; }
+img { max-width: 100%; }
+
+.pg-top {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px;
+  padding: 12px max(16px, env(safe-area-inset-left)) 12px max(16px, env(safe-area-inset-right));
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.pg-brand { font: 600 18px var(--font-pixel); text-decoration: none; color: var(--ink); white-space: nowrap; }
+.pg-brand span { color: var(--accent); }
+.pg-nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.pg-nav a, .pg-nav button {
+  font: 600 13px var(--font-body); color: var(--ink); text-decoration: none; background: none; cursor: pointer;
+  border: 1.5px solid transparent; border-radius: 999px; padding: 6px 12px;
+}
+.pg-nav a:hover, .pg-nav button:hover { border-color: var(--line); background: var(--card); }
+.pg-nav .on { border-color: var(--ink); background: var(--card); }
+
+.pg-wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 80px; }
+.pg-narrow { max-width: 720px; }
+.pg-h1 { font: 700 28px var(--font-pixel); margin: 0 0 6px; }
+.pg-sub { color: var(--muted); margin: 0 0 20px; }
+.pg-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+.muted { color: var(--muted); }

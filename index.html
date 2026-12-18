@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xiang's World · 顾湘的世界</title>
+<meta name="description" content="顾湘的小屋：点房间里的东西，看我做的作品。">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/article.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/timeline.css">
+<link rel="stylesheet" href="css/calendar.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/play.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="sky"></div>
+<div id="scene" aria-label="顾湘的小屋（3D）"></div>
+
+<header class="hud hud-top">
+  <a class="brand" href="#">Xiang's World <span data-i18n="brand.sub">顾湘的世界</span></a>
+  <button type="button" class="status" id="status" title="看看我在干嘛"><span class="status-dot"></span><span id="status-text">……</span></button>
+  <nav class="hud-nav">
+    <button type="button" class="for-visitor hot" data-open="notepad" data-i18n="nav.note">✎ 留便签</button>
+    <button type="button" class="for-owner" data-open="timeline" data-i18n="nav.timeline">时间轴</button>
+    <button type="button" class="for-owner" data-open="ideas" data-i18n="nav.ideas">想法</button>
+    <button type="button" data-open="door" data-i18n="nav.card">名片</button>
+    <button type="button" id="lang" class="lang" data-i18n="lang.switch">EN</button>
+    <div class="mode" role="group" aria-label="模式">
+      <button type="button" data-mode="visitor" data-i18n="mode.visitor">访客</button>
+      <button type="button" data-mode="owner" data-i18n="mode.owner">我</button>
+    </div>
+  </nav>
+</header>
+
+<div class="owner-bar for-owner" id="owner-bar">
+  <b>主人模式</b>
+  <a href="admin.html" target="_blank" rel="noopener">✎ 发布台</a>
+  <button type="button" id="owner-new">＋ 写一篇</button>
+  <button type="button" id="owner-notes">便签 <i id="ob-notes">0</i></button>
+  <button type="button" data-open="calendar">预约 <i id="ob-book">0</i></button>
+  <span>打招呼 <i id="ob-waves">0</i></span>
+  <span class="owner-tip">点房间里任何东西，都可以直接在里面写</span>
+</div>
+
+
+<div id="invite" class="invite" hidden>
+  <div class="invite-card">
+    <div class="invite-stars">✦ · ✧ · ✦</div>
+    <h3 data-i18n="invite.title">你已经读到我好几个想法了</h3>
+    <p data-i18n="invite.body">脑子里还有很多这样的东西。想不想走进去看看？</p>
+    <div class="invite-row"><a class="invite-go" href="ideas.html" data-i18n="invite.go">走进我的精神世界 →</a><button type="button" data-no data-i18n="invite.no">下次吧</button></div>
+  </div>
+</div>
+
+<nav class="hud hud-bottom" id="scenes" aria-label="场景">
+  <button type="button" data-scene="home" class="on" data-i18n="scene.home">家</button>
+  <button type="button" data-scene="garden" data-i18n="scene.garden">菜园</button>
+  <button type="button" data-scene="studio" data-i18n="scene.studio">工作室</button>
+  <button type="button" data-scene="office" data-i18n="scene.office">公司</button>
+</nav>
+
+<div class="clock for-owner" id="clock">
+  <button type="button" id="clock-btn" title="预览一天里不同的时间">🕘</button>
+  <div class="clock-pop" id="clock-pop" hidden>
+    <label>预览时间 <output id="clock-out"></output></label>
+    <input type="range" id="clock-range" min="0" max="1439" step="15">
+    <div class="clock-row"><label><input type="checkbox" id="clock-weekend"> 周末</label><button type="button" id="clock-live">回到现在</button></div>
+  </div>
+</div>
+
+<div id="tip" class="tip" hidden></div>
+<button type="button" id="thought" class="thought" hidden></button>
+<div id="toast" class="toast" hidden></div>
+<div id="loading" class="loading"><div class="loading-box"><div class="loading-dot"></div><span data-i18n="loading">正在打开小屋的门……</span></div></div>
+
+<div id="panel" class="panel" hidden>
+  <div class="panel-card" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <div class="panel-left"><div class="panel-stage"></div><div class="panel-drag" data-i18n="panel.drag">拖动转一转</div></div>
+    <div class="panel-right">
+      <header class="panel-head">
+        <div><h2 class="panel-title" id="panel-title"></h2><div class="panel-hint"></div></div>
+        <button type="button" class="panel-close" aria-label="关闭">×</button>
+      </header>
+      <div class="panel-body"></div>
+    </div>
+  </div>
+</div>
+
+<noscript><p class="noscript">这个网站需要开启 JavaScript。</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

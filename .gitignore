@@ -1,0 +1,7 @@
+# private reference material (room scans, personal notes) — not for the public site
+reference/
+handoff/
+__pycache__/
+.DS_Store
+Thumbs.db
+dev/

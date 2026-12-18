@@ -1,0 +1,203 @@
+[
+  {
+    "id": "roadtrip-2025",
+    "object": "map",
+    "title": "Road Trip：一个月在路上",
+    "date": "2025-05-25",
+    "dateEnd": "2025-06-25",
+    "style": "wechat",
+    "tags": [
+      "旅行",
+      "road trip"
+    ],
+    "summary": "五月底到六月底，开车走了一整个月。（占位，等我来写）",
+    "body": "<p>（占位）这里会写一整个月 road trip 的过程。</p><h2>路线</h2><p>从哪里出发，经过了哪些地方……</p><h2>第一周</h2><p>……</p><h2>第二周</h2><p>……</p><h2>第三周</h2><p>……</p><h2>第四周</h2><p>……</p><h2>回来以后</h2><p>……</p>"
+  },
+  {
+    "id": "summer-2025-trip",
+    "object": "map",
+    "title": "2025 暑假 · 八月的旅行",
+    "date": "2025-08-01",
+    "dateEnd": "2025-08-31",
+    "style": "wechat",
+    "tags": [
+      "旅行",
+      "暑假"
+    ],
+    "summary": "二五年八月的旅行。（占位，等我来写）",
+    "body": "<p>（占位）这里会详细写八月这趟旅行。</p><h2>去了哪里</h2><p>……</p><h2>最难忘的一天</h2><p>……</p>"
+  },
+  {
+    "id": "office-placeholder-1",
+    "object": "office",
+    "title": "工作项目（占位）",
+    "date": "2026-01-05",
+    "style": "plain",
+    "tags": [
+      "工作"
+    ],
+    "summary": "上班时做的项目会放在工位这里。（占位）",
+    "body": "<p>（占位）项目背景、我负责的部分、做出来的东西、学到了什么。</p>"
+  },
+  {
+    "id": "sample-temple",
+    "object": "model",
+    "title": "1:29 南禅寺木模型",
+    "date": "2023-08-01",
+    "dateEnd": "2023-09-30",
+    "style": "wechat",
+    "tags": [
+      "木作",
+      "模型"
+    ],
+    "summary": "（示例）用 SketchUp、AutoCAD、CNC 和木工做的 1:29 南禅寺模型。",
+    "body": "<p>（示例内容，之后可以在发布页里改掉）</p><h2>为什么做这个</h2><p>我一直想亲手搭一座古建筑，理解斗拱是怎么一层层传力的。</p><blockquote>模型的比例是 1:29，所有构件都按真实的榫卯关系做。</blockquote><p>过程分三步：建模、出图、加工。</p>"
+  },
+  {
+    "id": "sample-site",
+    "object": "computer",
+    "title": "Xiang's World：把个人网站做成我的房间",
+    "date": "2026-12-15",
+    "style": "plain",
+    "tags": [
+      "网站",
+      "3D"
+    ],
+    "summary": "（示例）这个网站本身：一间可以走进来的小屋。",
+    "body": "<p>（示例）用 three.js 搭的低多边形小屋，点房间里的东西就能看到对应的作品。</p>"
+  },
+  {
+    "id": "sample-seal",
+    "object": "seal",
+    "title": "第一方姓名章",
+    "date": "2026-11-02",
+    "style": "wechat",
+    "tags": [
+      "刻章"
+    ],
+    "summary": "（示例）青田石，白文，刻了一个「湘」字。",
+    "body": "<p>（示例）先在石头上反着写好字，再一刀一刀刻下去。</p><blockquote>印面 2 × 2 厘米，刻了两个晚上。</blockquote>"
+  },
+  {
+    "id": "sample-necklace",
+    "object": "jewelry",
+    "title": "木珠和黄铜的项链",
+    "date": "2026-11-20",
+    "style": "magazine",
+    "tags": [
+      "首饰",
+      "手工"
+    ],
+    "summary": "（示例）用做模型剩下的木料磨成珠子。",
+    "body": "<p>（示例）木珠用砂纸从 240 目磨到 800 目，再上一层蜂蜡。</p>"
+  },
+  {
+    "id": "sample-medal",
+    "object": "collection",
+    "title": "运动会 800 米奖牌",
+    "date": "2019-05-18",
+    "style": "plain",
+    "tags": [
+      "奖牌"
+    ],
+    "summary": "（示例）大学运动会拿的第一块奖牌。",
+    "body": "<p>（示例）这里写这块奖牌背后的故事，也可以放照片和视频。</p>"
+  },
+  {
+    "id": "sample-merch",
+    "object": "collection",
+    "title": "Running Trance 周边",
+    "date": "2025-08-09",
+    "style": "plain",
+    "tags": [
+      "周边"
+    ],
+    "summary": "（示例）跑完那次活动带回来的徽章和号码布。",
+    "body": "<p>（示例）这里写这件周边的故事。</p>"
+  },
+  {
+    "id": "sample-souvenir",
+    "object": "collection",
+    "title": "波士顿带回来的小灯塔",
+    "date": "2026-10-11",
+    "style": "plain",
+    "tags": [
+      "旅行"
+    ],
+    "summary": "（示例）旅行带回来的小东西。",
+    "body": "<p>（示例）这里写在哪里买的、为什么喜欢它。</p>"
+  },
+  {
+    "id": "sample-print",
+    "object": "printer",
+    "title": "小屋结构模型 3D 打印",
+    "date": "2026-09-28",
+    "style": "plain",
+    "tags": [
+      "3D 打印",
+      "结构"
+    ],
+    "summary": "（示例）把我住的小屋的梁柱打印出来，拼成一个桌面模型。",
+    "body": "<p>（示例）梁、柱、地板分开打印，一共 9 个零件。</p><p>下一步想把家具也打印出来。</p>"
+  },
+  {
+    "id": "sample-knit",
+    "object": "yarn",
+    "title": "第一条围巾",
+    "date": "2026-11-10",
+    "style": "wechat",
+    "tags": [
+      "毛线"
+    ],
+    "summary": "（示例）黄色的平针围巾，织了两个星期。",
+    "body": "<p>（示例）用的是桌上那团黄色毛线。</p>"
+  },
+  {
+    "id": "sample-book",
+    "object": "books",
+    "title": "在读：Steel Construction Manual",
+    "date": "2026-10-15",
+    "style": "plain",
+    "tags": [
+      "在读"
+    ],
+    "summary": "（示例）工作参考书，边读边做笔记。",
+    "body": "<p>（示例）读书笔记写在这里。</p>"
+  },
+  {
+    "id": "sample-ootd",
+    "object": "wardrobe",
+    "title": "秋天的背带裤",
+    "date": "2026-10-20",
+    "style": "magazine",
+    "tags": [
+      "穿搭"
+    ],
+    "summary": "（示例）一套穿搭 = 衣架上的一件衣服。",
+    "body": "<p>（示例）背带裤 + 白衬衫 + 马丁靴。</p>"
+  },
+  {
+    "id": "sample-song",
+    "object": "guitar",
+    "title": "弹唱练习 #1",
+    "date": "2026-12-08",
+    "style": "plain",
+    "tags": [
+      "吉他"
+    ],
+    "summary": "（示例）这里会放我的弹唱录音。",
+    "body": "<p>（示例）上传音频后，这里会出现播放器。</p>"
+  },
+  {
+    "id": "sample-cook",
+    "object": "kitchen",
+    "title": "葱油拌面",
+    "date": "2026-12-12",
+    "style": "wechat",
+    "tags": [
+      "做饭"
+    ],
+    "summary": "（示例）桌上那碗面的做法。",
+    "body": "<p>（示例）小葱切段，冷油下锅慢慢熬到焦黄。</p>"
+  }
+]
