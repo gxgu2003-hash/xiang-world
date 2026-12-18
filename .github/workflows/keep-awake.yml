@@ -15,4 +15,5 @@ jobs:
         env:
           URL: https://swpopljvfliedgsfefya.supabase.co
           KEY: sb_publishable_Zp2Z09q8s1CSIfg8OThLqQ_nMuIEwgt   # the same public key as js/config.js
-        run: curl -fsS "$URL/rest/v1/posts?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
+        run: |
+          curl -fsS "$URL/rest/v1/posts?select=id&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
