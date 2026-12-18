@@ -52,10 +52,33 @@ export function createPlay({ scene, world, avatar, toast, isOwner }) {
   const busy = () => parts.length > 0;
 
   /* ---------- interactions ---------- */
-  function petCat(catGroup, name) {
-    v.pets += 1; content.saveVisitor(v);
-    burst(heartTex, catGroup.position.clone().add(new THREE.Vector3(0, 0.4, 0)), 4, { up: 0.6 });
-    toast(`${name}：${t('cat.say')[v.pets % 4]}`);
+  // Each cat has her own personality (site.json → cats[].personality).
+  //  friendly (十月): purrs for anyone, sometimes rolls over.
+  //  shy (Mia): hisses at strangers, may swipe, then runs off to hide. She slowly gets used to someone who
+  //  keeps coming back, and she always knows me (owner).
+  // Returns what the cat does: 'love' | 'roll' | 'sniff' | 'hiss' | 'swipe'. main.js animates it.
+  const angryTex = spriteTex((g) => { g.fillStyle = '#e0483c'; g.font = 'bold 46px sans-serif'; g.textAlign = 'center'; g.fillText('💢', 32, 48); });
+  function petCat(catGroup, name, personality) {
+    const at = catGroup.position.clone().add(new THREE.Vector3(0, 0.4, 0));
+    if (personality !== 'shy' || isOwner()) {
+      v.pets += 1; content.saveVisitor(v);
+      burst(heartTex, at, 4, { up: 0.6 });
+      if (personality === 'shy') { toast(`${name}：${t('mia.owner')}`); return 'love'; }
+      const roll = v.pets % 3 === 0;
+      toast(`${name}：${roll ? t('cat.roll') : t('cat.say')[v.pets % 4]}`);
+      return roll ? 'roll' : 'love';
+    }
+    v.miaTries = (v.miaTries || 0) + 1; content.saveVisitor(v);
+    // a visitor who keeps coming back (and keeps trying gently) is slowly accepted
+    if (v.visits >= 3 && v.miaTries >= 6) {
+      burst(heartTex, at, 1, { up: 0.4 });
+      toast(`${name}：${t('mia.trust')}`);
+      return 'sniff';
+    }
+    burst(angryTex, at, 1, { up: 0.5, size: 0.16, life: 1 });
+    const swipe = v.miaTries % 3 === 2;
+    toast(`${name}：${swipe ? t('mia.swipe') : t('mia.hiss')}`);
+    return swipe ? 'swipe' : 'hiss';
   }
   function wave() {
     avatar.wave();

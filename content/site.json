@@ -23,14 +23,16 @@
     {
       "id": "cat1",
       "name": "十月",
-      "desc": "白底三花，喜欢趴在我腿上",
-      "desc_en": "white with calico patches; loves napping on my lap"
+      "desc": "白底三花，特别亲人，谁摸都呼噜",
+      "desc_en": "white with calico patches; loves everyone and purrs for anyone",
+      "personality": "friendly"
     },
     {
       "id": "cat2",
       "name": "Mia",
-      "desc": "深色玳瑁，喜欢躲在桌子底下",
-      "desc_en": "dark tortoiseshell; loves hiding under the desk"
+      "desc": "深色玳瑁，怕生，遇到陌生人会哈气",
+      "desc_en": "dark tortoiseshell; shy with strangers, will hiss",
+      "personality": "shy"
     }
   ],
   "playlist": [

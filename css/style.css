@@ -114,3 +114,12 @@ body.night .brand span { color: #d8cfe6; }
   .clock { bottom: 70px; right: 12px; }
 }
 .noscript { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); z-index: 50; }
+
+/* phone turned sideways: put the 3D object and the text side by side instead of stacked */
+@media (orientation: landscape) and (max-height: 540px) {
+  .panel { padding: 0; }
+  .panel-card { height: 100%; border-radius: 0; grid-template-columns: 38% 1fr; grid-template-rows: none; }
+  .panel-head { padding: 10px 16px 8px; }
+  .panel-body { padding: 12px 16px 20px; }
+  .hud-top { padding: 8px 12px; }
+}

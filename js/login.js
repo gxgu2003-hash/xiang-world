@@ -3,7 +3,6 @@
 //  - First time / forgot the password: an email link logs in (in whichever browser opens it); then set a password.
 import { h, toast } from './dom.js';
 import { signIn, signInPassword, setPassword } from './content.js';
-import { OWNER_EMAIL } from './config.js';
 
 function modal(...kids) {
   const box = h('div', { class: 'lg', onclick: (e) => { if (e.target === box) box.remove(); } },
@@ -13,7 +12,7 @@ function modal(...kids) {
 }
 
 export function showLogin() {
-  const email = h('input', { class: 'pn-input', type: 'email', value: OWNER_EMAIL, autocomplete: 'username' });
+  const email = h('input', { class: 'pn-input', type: 'email', autocomplete: 'username', placeholder: '邮箱' });
   const pw = h('input', { class: 'pn-input', type: 'password', autocomplete: 'current-password', placeholder: '密码' });
   const go = h('button', { type: 'button', class: 'pn-btn pn-btn--main' }, '登录');
   const msg = h('p', { class: 'lg-msg' }, '用邮箱和密码登录。登录一次，这台设备（包括主屏幕上的图标）就会一直记住你。');
@@ -43,7 +42,7 @@ export function showLogin() {
       toast(/rate|seconds/i.test(e.message || '') ? '发得太频繁了，等一会儿再试' : '没发出去：' + (e.message || e));
     }
   });
-  setTimeout(() => pw.focus(), 50);
+  setTimeout(() => (email.value ? pw : email).focus(), 50);
   return box;
 }
 

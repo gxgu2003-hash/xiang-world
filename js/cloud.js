@@ -24,7 +24,7 @@ export const loggedInAsOwner = () => !!session && session.user?.email?.toLowerCa
 export const isOwner = () => loggedInAsOwner() && !readLS(VIEW_AS_VISITOR, false);
 export function setOwner(on) { writeLS(VIEW_AS_VISITOR, !on); changed('xw-owner'); }
 export async function signIn(email) {
-  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } });
+  const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: false } });
   fail(error);
 }
 // Email + password: works anywhere, including the home-screen app (an email link would open another browser).

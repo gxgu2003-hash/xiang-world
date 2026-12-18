@@ -28,10 +28,13 @@ async function route() {
   await ready;
   // cloud: only I can use this page (the database enforces it too)
   if (isCloud() && !canBeOwner()) {
+    document.getElementById('tabs').hidden = true; // nothing to browse for visitors
     root.replaceChildren(h('div', { class: 'ad-narrow pg-card' },
-      h('h2', {}, '发布台需要先登录'),
-      h('p', { class: 'muted' }, '只有主人能用这一页。登录一次之后，这台手机（或这个主屏幕图标）会一直记住你。'),
-      h('button', { type: 'button', class: 'pn-btn pn-btn--main', onclick: async () => (await import('./login.js')).showLogin() }, '登录')));
+      h('h2', {}, '这一页不对外开放'),
+      h('p', { class: 'muted' }, '这里是网站主人写东西的地方。想看作品，请回到小屋。'),
+      h('div', { class: 'pn-row' },
+        h('a', { class: 'pn-btn pn-btn--main', href: 'index.html' }, '回到小屋'),
+        h('button', { type: 'button', class: 'pn-link', onclick: async () => (await import('./login.js')).showLogin() }, '主人登录'))));
     return;
   }
   const tab = (location.hash.slice(1) || 'posts').split('/')[0];

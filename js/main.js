@@ -39,7 +39,9 @@ async function reload() {
 /* ---------------- renderer + camera ---------------- */
 const host = $('#scene');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+// Sharp on phones (their screens are 2–3× dense); capped at 2 so it stays smooth.
+const MAX_DPR = Math.min(devicePixelRatio || 1, 2);
+renderer.setPixelRatio(MAX_DPR);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 host.appendChild(renderer.domElement);
@@ -220,7 +222,7 @@ function setHover(t) {
   document.body.classList.toggle('hovering', !!t);
   if (!t) { tip.hidden = true; return; }
   if (t.kind === 'hs') { highlight(t.id, true); tip.innerHTML = `<b>${objName(t.id)}</b><span>${objHint(t.id)}</span>`; }
-  if (t.kind === 'cat') { const c = (data.site.cats || [])[t.i] || {}; tip.innerHTML = `<b>${c.name || '🐱'}</b><span>${tr('tip.cat')}</span>`; }
+  if (t.kind === 'cat') { const c = catInfo(t.i); tip.innerHTML = `<b>${c.name || '🐱'}</b><span>${c.personality === 'shy' && !owner() ? tr('tip.mia') : tr('tip.cat')}</span>`; }
   if (t.kind === 'note') tip.innerHTML = `<b>${objName('notepad')}</b><span>${owner() ? tr('tip.noteOwner') : tr('tip.note')}</span>`;
   if (t.kind === 'play') tip.innerHTML = `<b>${tr('tip.can')}</b><span>${tr('tip.canHint')}</span>`;
   if (t.kind === 'me') { tip.innerHTML = `<b>${myName()}</b><span>${tr('tip.me')}</span>`; avatar.look(2500); }
@@ -239,7 +241,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   const t = hoverTarget(pick(e.clientX, e.clientY, pickRoots()));
   if (!t) return;
   if (t.kind === 'hs') focusAndOpen(t.id);
-  if (t.kind === 'cat') { play.petCat(cats[t.i].g, ((data.site.cats || [])[t.i] || {}).name || '猫'); bounce(cats[t.i].g); cats[t.i].wait = 3; cats[t.i].path = []; }
+  if (t.kind === 'cat') reactCat(t.i);
   if (t.kind === 'note') openNote(t.id);
   if (t.kind === 'play' && t.id === 'water') play.water();
   if (t.kind === 'me') { play.wave(); sayHi(); }
@@ -370,10 +372,25 @@ const cats = world.cats.map((g, i) => {
   g.userData.cat = i;
   const s = world.catSpots[(i * 3) % world.catSpots.length];
   g.position.set(...s.p);
-  return { g, path: [], wait: 2 + i * 3, sit: true, speed: 0.38 };
+  return { g, path: [], wait: 2 + i * 3, sit: true, speed: 0.38, puff: 0, lunge: 0, roll: 0, calmAt: 0 };
 });
-function planCat(c) {
-  const dest = world.catSpots[Math.floor(Math.random() * world.catSpots.length)];
+const catInfo = (i) => (data.site.cats || [])[i] || { personality: i === 1 ? 'shy' : 'friendly' };
+// Places a scared cat runs to (floor level, tucked away)
+const HIDES = [{ p: [0.3, 0, 0.75], sit: true }, { p: [2.05, 0, 2.75], sit: true }, { p: [0.95, 0, 5.15], sit: true }];
+function reactCat(i) {
+  const c = cats[i], info = catInfo(i);
+  const r = play.petCat(c.g, info.name || '🐱', info.personality);
+  if (r === 'love' || r === 'sniff') { bounce(c.g); c.path = []; c.wait = 4; }
+  if (r === 'roll') { c.path = []; c.wait = 5; c.roll = 2.6; }
+  if (r === 'hiss' || r === 'swipe') {
+    c.puff = 0.6;                                 // fur stands up
+    if (r === 'swipe') c.lunge = 0.25;            // quick swat toward you
+    const far = HIDES.slice().sort((a, b) => new THREE.Vector3(...b.p).distanceTo(c.g.position) - new THREE.Vector3(...a.p).distanceTo(c.g.position))[0];
+    setTimeout(() => { planCat(c, far); c.speed = 1.3; c.wait = 25; c.calmAt = performance.now() + 4000; }, 450);
+  }
+}
+function planCat(c, forced) {
+  const dest = forced || world.catSpots[Math.floor(Math.random() * world.catSpots.length)];
   const from = c.g.position.clone();
   const to = new THREE.Vector3(...dest.p);
   const aisleX = 1.45;
@@ -387,14 +404,20 @@ function planCat(c) {
 function stepCats(dt, t) {
   for (const c of cats) {
     const u = c.g.userData;
+    // little reactions: puffing up, swatting, rolling over
+    if (c.puff > 0) { c.puff -= dt; const k = Math.max(0, c.puff) / 0.6; u.body.scale.set(1 + 0.25 * k, 1 + 0.25 * k, 1 + 0.1 * k); }
+    if (c.lunge > 0) { c.lunge -= dt; u.head.position.z = 0.19 + Math.sin((c.lunge / 0.25) * Math.PI) * 0.08; }
+    if (c.roll > 0) { c.roll -= dt; u.body.rotation.z += ((c.roll > 0.4 ? 1.5 : 0) - u.body.rotation.z) * Math.min(1, dt * 6); }
+    else if (u.body.rotation.z) u.body.rotation.z *= 0.85;
+    if (c.calmAt && performance.now() > c.calmAt) { c.speed = 0.38; c.calmAt = 0; }
     u.tail.rotation.y = Math.sin(t * (c.path.length ? 6 : 1.6) + c.g.id) * 0.5;
     if (!c.path.length) {
       c.wait -= dt;
-      u.body.position.y = 0; u.body.scale.y = c.sit ? 0.86 : 1;
+      u.body.position.y = 0; if (!(c.puff > 0)) u.body.scale.y = c.sit ? 0.86 : 1;
       if (c.wait < 0) { planCat(c); c.wait = 6 + Math.random() * 10; }
       continue;
     }
-    u.body.scale.y = 1;
+    if (!(c.puff > 0)) u.body.scale.set(1, 1, 1);
     const p = c.path[0];
     const d = p.clone().sub(c.g.position);
     const step = c.speed * dt;
@@ -526,10 +549,10 @@ async function refreshNotes() {
 function paintMode() {
   const on = owner();
   const modeBox = document.querySelector('.mode');
-  // Who sees the 访客/我 switch: me (logged in), my local preview, or anyone who adds ?me to the address
+  // Only I ever see the 访客/我 switch: when logged in (live site) or on my own computer (local preview).
+  // Visitors get no owner button, no login prompt, nothing to click. I log in from the 发布台 page.
   const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  const asked = /[?&]me\b/.test(location.search);
-  if (modeBox) modeBox.hidden = !(asked || (content.isCloud() ? content.canBeOwner() : local));
+  if (modeBox) modeBox.hidden = !(content.isCloud() ? content.canBeOwner() : local);
   document.body.classList.toggle('owner', on);
   document.querySelectorAll('[data-mode]').forEach((b) => b.classList.toggle('on', (b.dataset.mode === 'owner') === on));
   paintOwnerBar();
@@ -544,7 +567,7 @@ function paintOwnerBar() {
 document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', async () => {
   const want = b.dataset.mode === 'owner';
   if (want === owner()) return;
-  if (want && !content.canBeOwner()) { (await import('./login.js')).showLogin(); return; } // cloud: log in first
+  if (want && !content.canBeOwner()) return; // only reachable by me; logging in happens on the 发布台 page
   if (want && !content.isCloud() && !confirm('进入主人模式？（本地模式：只在这台电脑的这个浏览器里有效）')) return;
   content.setOwner(want);
   paintMode();
@@ -587,12 +610,18 @@ wk.addEventListener('change', () => { preview = { minutes: +range.value, weekday
 $('#clock-live').addEventListener('click', () => { preview = null; pop.hidden = true; tick(true); });
 
 /* ---------------- loop ---------------- */
+// Keep the picture's proportions right whenever the screen changes size — including turning a phone.
+// Phones report the new size a moment after rotating, so we watch the element itself and check again shortly after.
 function resize() {
   const w = host.clientWidth, h = host.clientHeight;
+  if (!w || !h) return;
   renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.render(scene, camera); // redraw now, even while a panel is open (the old frame would look stretched)
 }
-addEventListener('resize', resize);
+new ResizeObserver(resize).observe(host);
+addEventListener('orientationchange', () => { setTimeout(resize, 150); setTimeout(resize, 500); });
+visualViewport?.addEventListener('resize', resize);
 resize();
 
 let lastTick = 0;
@@ -612,9 +641,8 @@ function watchPerf(rawDt) {
   perfFrames++; perfTime += rawDt;
   if (perfFrames < 120) return;
   perfDone = true;
-  if (perfTime / perfFrames > 0.028) { // slower than ~35 fps
-    renderer.setPixelRatio(1);
-    sun.shadow.mapSize.set(512, 512); sun.shadow.map?.dispose(); sun.shadow.map = null;
+  if (perfTime / perfFrames > 0.028 && MAX_DPR > 1.25) { // slower than ~35 fps: a little less sharp, still not blurry
+    renderer.setPixelRatio(Math.max(1.25, MAX_DPR * 0.75));
     resize();
   }
 }
@@ -661,6 +689,7 @@ window.__xw = {
     return { calls: renderer.info.render.calls, meshes, casters, sprites, byArea, avatar: av };
   },
   go: goView,
+  pet: (i) => reactCat(i),
   closeUp: (k = 1.6) => { const c = avatar.headPos(); flyTo(c.clone().setY(c.y - 0.35), c.clone().add(camera.position.clone().sub(controls.target).normalize().multiplyScalar(k)), 600); avatar.look(6000); },
 };
 

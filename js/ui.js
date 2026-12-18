@@ -196,7 +196,7 @@ export function createPanel({ findHotspot, data, extraCtx, reload, onOpen, onClo
     if (m[1] === 'o') openObject(id, { push: false }); else openPost(id, { push: false });
   }
   addEventListener('popstate', route);
-  addEventListener('resize', () => isOpen() && resize());
+  new ResizeObserver(() => isOpen() && resize()).observe(stage); // also covers turning the phone
 
   // Re-render whatever is open (after switching visitor/owner mode or new data).
   function refresh() {

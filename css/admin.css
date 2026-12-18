@@ -116,3 +116,5 @@
 @media (max-width: 760px) {
   .ad-form-head { position: sticky; top: 0; z-index: 3; background: var(--card); padding: 8px 0; margin: -8px 0 0; }
 }
+
+.pg-nav[hidden] { display: none; }
