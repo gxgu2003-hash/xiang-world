@@ -11,6 +11,10 @@ const writeLS = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const changed = (key) => window.dispatchEvent(new CustomEvent('xw:change', { detail: { key } }));
 const fail = (error) => { if (error) { console.error(error); throw new Error(error.message || 'cloud error'); } };
 
+// Did this page open from the login email? (checked before the client tidies up the address bar)
+const fromEmailLink = /access_token=|type=magiclink|[?&]code=/.test(location.hash + location.search);
+export const cameFromEmailLink = () => fromEmailLink;
+
 export async function init() {
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
   sb = createClient(SUPABASE.url, SUPABASE.anonKey, { auth: { persistSession: true, detectSessionInUrl: true } });

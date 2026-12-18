@@ -36,10 +36,12 @@ export function showLogin() {
     link.disabled = true;
     try {
       await signIn(email.value.trim());
-      msg.textContent = '登录链接已经发到邮箱了。点开它会在默认浏览器里登录，然后在发布台顶部点「设置密码」，以后在任何地方都用密码登录。';
+      msg.textContent = '登录链接已经发到邮箱了（每小时最多 2 封，别连续点）。点开它会在默认浏览器里登录，并马上请你设一个密码；以后在任何地方都用邮箱 + 密码登录。';
     } catch (e) {
       link.disabled = false;
-      toast(/rate|seconds/i.test(e.message || '') ? '发得太频繁了，等一会儿再试' : '没发出去：' + (e.message || e));
+      if (/rate|seconds|limit/i.test(e.message || '')) {
+        msg.textContent = '登录邮件每小时最多发 2 封，这一小时的已经用完了。可以直接用邮箱里最近那封邮件的链接（1 小时内有效）；或者如果你在 Chrome 里已经登录过，去那里点发布台顶部的「设置密码」。';
+      } else toast('没发出去：' + (e.message || e));
     }
   });
   setTimeout(() => (email.value ? pw : email).focus(), 50);

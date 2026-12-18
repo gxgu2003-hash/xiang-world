@@ -1,6 +1,6 @@
 // admin.html entry: a tab per file in js/admin/. To add a tab: write js/admin/<name>.js with
 // `export async function render(root)`, then add it to TABS and to the nav in admin.html.
-import { noteCounts, isOwner, localChangeCount, onContentChange, ready, isCloud, canBeOwner, signOut } from './content.js';
+import { noteCounts, isOwner, localChangeCount, onContentChange, ready, isCloud, canBeOwner, signOut, cameFromEmailLink } from './content.js';
 import { h } from './dom.js';
 
 const TABS = {
@@ -51,8 +51,10 @@ onContentChange(badges);
 route();
 
 // cloud: a small "log out" link in the top bar
-ready.then(() => {
+ready.then(async () => {
   if (!isCloud() || !canBeOwner()) return;
+  // Just came in through the email link: set a password now, so next time no email is needed.
+  if (cameFromEmailLink()) (await import('./login.js')).showSetPassword();
   const pw = h('a', { href: '#', onclick: async (e) => { e.preventDefault(); (await import('./login.js')).showSetPassword(); } }, '设置密码');
   const out = h('a', { href: '#', onclick: async (e) => { e.preventDefault(); await signOut(); location.reload(); } }, '退出登录');
   document.getElementById('tabs').append(pw, out);

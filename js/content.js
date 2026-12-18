@@ -226,6 +226,7 @@ export function localChangeCount() {
 // Local: a switch on this device. Cloud: logged in with my email (and not "viewing as a visitor").
 export function isOwner() { return C ? C.isOwner() : readKey(KEYS.owner, false) === true; }
 export function canBeOwner() { return C ? C.loggedInAsOwner() : true; }
+export const cameFromEmailLink = () => !!(C && C.cameFromEmailLink());
 export function setOwner(on) { if (C) return C.setOwner(on); writeKey(KEYS.owner, !!on); }
 export async function signIn(email) { if (!C) throw new Error('no cloud'); return C.signIn(email); }
 export async function signInPassword(email, pw) { if (!C) throw new Error('no cloud'); return C.signInPassword(email, pw); }
